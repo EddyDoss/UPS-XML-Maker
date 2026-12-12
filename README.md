@@ -42,11 +42,25 @@ flowchart LR
 
 ## Technology Stack
 
-Structured tabular data, XML generation, data transformation and logistics workflow automation.
+C# Windows desktop development (historical implementation), CSV, XML generation, data transformation and logistics integration.
 
 ## Engineering Focus
 
 Desktop application development, data transformation, validation and batch logistics automation. The tool supports operational shipment preparation by replacing repeated individual data entry with a batch-oriented workflow. UPS WorldShip is a third-party product; this is an independent utility.
+
+### Implementation details
+
+Earlier development documentation describes a C# Windows desktop implementation with a spreadsheet-style editor. The workflow transforms structured shipment records into XML for UPS WorldShip rather than directly generating carrier labels.
+
+- **Input layer:** manual tabular entry and CSV import, with shipment information organized into editable rows and columns.
+- **Reusable data:** sender information can be reused across shipment records.
+- **Transformation layer:** shipment data is mapped into the relevant sender, recipient, shipment and package structures.
+- **Validation:** records are checked before export; earlier development documentation also describes weight and dimension normalization.
+- **Output layer:** XML batch generation for import into a compatible WorldShip configuration.
+
+### Integration boundaries
+
+Earlier implementations referenced WorldShip OpenShipments XML and its XDR schema. Exact supported schema revisions, encodings and dependency versions need confirmation against the current source. Carrier label processing remains a WorldShip responsibility. The workflow benefits depend on shipment volume and input quality; no fixed savings are claimed.
 
 ## Operational Value
 
