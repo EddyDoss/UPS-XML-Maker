@@ -46,7 +46,18 @@ Structured tabular data, XML generation, data transformation and logistics workf
 
 ## Engineering Focus
 
-Desktop application development, data transformation, validation and batch logistics automation. The tool has been used in operational shipment preparation and reduces repetitive manual input. UPS WorldShip is a third-party product; this is an independent utility.
+Desktop application development, data transformation, validation and batch logistics automation. The tool supports operational shipment preparation by replacing repeated individual data entry with a batch-oriented workflow. UPS WorldShip is a third-party product; this is an independent utility.
+
+## Operational Value
+
+Instead of repeatedly filling in individual shipment forms in UPS WorldShip, an operator prepares a consolidated table of shipment information, validates it and generates XML for batch import. This approach supports occasional bulk operations as well as organizations processing shipments daily.
+
+- Avoids repetitive manual entry for each individual shipping label.
+- Prepares and reviews multiple shipment records together in one editable table.
+- Supports batch processing through a compatible WorldShip import configuration.
+- Efficiency depends on shipment volume, available data and the existing process; no fixed time savings are claimed.
+
+See the [workflow and operational impact case study](docs/BUSINESS-IMPACT.md) for a representative workflow, process diagrams, limitations and evaluation criteria.
 
 ## Screenshots & Demonstrations
 
