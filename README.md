@@ -1,95 +1,144 @@
 # UPS XML Maker
 
-> Automated XML file generation from spreadsheet data for UPS WorldShip.
+> Offline batch preparation of UPS WorldShip OpenShipments XML from a spreadsheet-style Windows desktop application.
 
-**Repository status:** Public project showcase · Documentation only
+**Repository status:** Public project showcase · Documentation only  
+**Product status:** Stable WPF desktop application in operational use
 
 ## Overview
 
-UPS XML Maker automates the transformation of tabular shipment data into XML files intended for UPS WorldShip workflows. It is designed to reduce repetitive data preparation when processing batches of shipments.
+UPS XML Maker converts manually entered or CSV-supplied shipment records into XML files for a compatible UPS WorldShip import workflow. It centralizes sender data, recipient and package preparation, validation, correction and batch export without sending shipment data to a cloud service.
 
-## Key Features
+This is an independent utility. UPS and WorldShip are trademarks of their respective owner; the application is not an official UPS product.
 
-- Generation of XML files from structured tabular data.
-- Batch processing of shipment records.
-- Output designed for UPS WorldShip integration workflows.
-- Reduction of repetitive manual data entry.
-- Spreadsheet-style editing of shipment records.
-- CSV import and recognition of shipment data.
-- Reusable sender information.
-- Input validation and error identification before export.
+## Operational Features
 
-## Use Cases
+### Table-based shipment preparation
 
-- Preparing bulk shipment imports.
-- Standardizing shipping data preparation.
-- Automating recurring logistics tasks.
+- Editable batch grid with add, delete, paste and fill-down operations.
+- Native horizontal and vertical scrolling for wide shipment datasets.
+- Required columns remain visible; optional columns can be enabled by category.
+- Persisted column visibility, widths, layout, sender information and working rows.
+- Human-readable country and coded-value selectors, with technical codes retained for export.
+- Field nomenclature and tooltips explaining abbreviations and expected values.
 
-## Technical Architecture
+### Import, validation and export
 
-The application reads structured input data, transforms shipment records into the required XML structure and exports files for the downstream shipping workflow. Specific customer data and integration mappings are not published.
+- Semicolon-delimited CSV import with header recognition and common UTF-8/Windows-1252 input handling.
+- CSV export for review or reuse.
+- Required and shipment-dependent validation, including international-shipment requirements.
+- Positive-number checks for weights and declared values plus dependent-field checks.
+- Invalid rows and cells highlighted before export.
+- Choice to return to the first error or generate a batch containing valid rows only.
+- Export log recording output location and skipped-row summaries.
 
-The workflow separates tabular input, sender configuration, validation and XML generation. No customer data or internal integration mappings are published.
+### WorldShip XML workflow
+
+- UPS WorldShip OpenShipments XML output using the `x-schema:OpenShipments.xdr` namespace.
+- UTF-8 XML output and XML-safe text normalization.
+- Configurable default output directory with timestamped automatic file names.
+- Separate **Save XML as** workflow for an explicitly selected destination.
+- Quick access to the configured output folder.
+- Shipment data covering shipper, recipient, service, billing, package, dimensions, references and signature options.
+- Optional Saturday delivery, declared value, return-service and Quantum View Notify data.
+- Optional international invoice and goods/customs data.
+
+WorldShip remains responsible for importing the file, applying account configuration, validating carrier rules and producing labels.
+
+### Localization and offline operation
+
+The interface is available in English, French, Spanish, German, Dutch, Portuguese, Italian and Polish. Country names, menus, validation messages, coded selectors and help text follow the selected language.
+
+The application operates locally. It does not require a UPS API connection for its core XML workflow and does not upload shipment data to an application service.
+
+## Representative Workflow
 
 ```mermaid
 flowchart LR
-    C[CSV or manual data entry] --> T[Tabular editor]
-    S[Saved sender details] --> T
-    T --> V[Data validation]
-    V --> X[XML generation]
-    X --> W[UPS WorldShip import]
+    A[Manual entry or CSV] --> B[WPF shipment grid]
+    S[Saved shipper settings] --> B
+    B --> V[Validation and correction]
+    V --> X[OpenShipments XML]
+    X --> F[Configured import folder]
+    F --> W[UPS WorldShip]
 ```
+
+1. Configure reusable shipper information and the WorldShip import folder.
+2. Enter, paste or import shipment rows.
+3. Review the highlighted validation results.
+4. Correct invalid records or export valid records only.
+5. Generate a timestamped XML file for the configured WorldShip workflow.
 
 ## Technology Stack
 
-C# Windows desktop development (historical implementation), CSV, XML generation, data transformation and logistics integration.
+- **Platform:** Windows desktop
+- **Runtime:** .NET 8
+- **Language and UI:** C# and WPF/XAML
+- **Presentation architecture:** MVVM with command-driven views and bindable validation state
+- **Data formats:** semicolon-delimited CSV, JSON for local application state, UTF-8 XML for WorldShip
+- **Integration protocol:** file-based UPS WorldShip OpenShipments XML
+- **Runtime model:** offline-first; no application backend is required for core operation
 
-## Engineering Focus
+## Architecture
 
-Desktop application development, data transformation, validation and batch logistics automation. The tool supports operational shipment preparation by replacing repeated individual data entry with a batch-oriented workflow. UPS WorldShip is a third-party product; this is an independent utility.
+The stabilized WPF application separates user interaction from shipment rules and file integration:
 
-### Implementation details
+| Layer | Responsibility |
+| --- | --- |
+| Views | WPF/XAML windows, shipment grid, settings, nomenclature and dialogs |
+| ViewModels | Commands, selection, editing state, localization and validation feedback |
+| Domain | Shipper, recipient, shipment, package, billing and customs concepts |
+| Validation | Required, conditional, numeric and dependent-field rules |
+| Application services | CSV mapping, XML generation, local settings, export logging and localization |
+| Infrastructure | Local files and the configured WorldShip import directory |
 
-Earlier development documentation describes a C# Windows desktop implementation with a spreadsheet-style editor. The workflow transforms structured shipment records into XML for UPS WorldShip rather than directly generating carrier labels.
+This boundary keeps carrier-file generation independent from the presentation layer and allows validation rules and format adapters to evolve without embedding them in UI controls.
 
-- **Input layer:** manual tabular entry and CSV import, with shipment information organized into editable rows and columns.
-- **Reusable data:** sender information can be reused across shipment records.
-- **Transformation layer:** shipment data is mapped into the relevant sender, recipient, shipment and package structures.
-- **Validation:** records are checked before export; earlier development documentation also describes weight and dimension normalization.
-- **Output layer:** XML batch generation for import into a compatible WorldShip configuration.
+## Problems Addressed
 
-### Integration boundaries
+- Repeatedly entering shipments one at a time in WorldShip.
+- Reconciling user-friendly labels with carrier-specific codes.
+- Finding missing or inconsistent values in wide shipment tables.
+- Separating always-required fields from international or option-dependent fields.
+- Delivering XML consistently to a watched import directory while retaining a manual save option.
+- Supporting multilingual operators without changing the exported carrier codes.
 
-Earlier implementations referenced WorldShip OpenShipments XML and its XDR schema. Exact supported schema revisions, encodings and dependency versions need confirmation against the current source. Carrier label processing remains a WorldShip responsibility. The workflow benefits depend on shipment volume and input quality; no fixed savings are claimed.
+See the [workflow and operational impact case study](docs/BUSINESS-IMPACT.md).
 
-## Operational Value
+## Operational Scope vs Experiments
 
-Instead of repeatedly filling in individual shipment forms in UPS WorldShip, an operator prepares a consolidated table of shipment information, validates it and generates XML for batch import. This approach supports occasional bulk operations as well as organizations processing shipments daily.
+### Operational
 
-- Avoids repetitive manual entry for each individual shipping label.
-- Prepares and reviews multiple shipment records together in one editable table.
-- Supports batch processing through a compatible WorldShip import configuration.
-- Efficiency depends on shipment volume, available data and the existing process; no fixed time savings are claimed.
+The table editor, CSV import/export, local state persistence, eight-language interface, conditional validation, invalid-row handling, configurable output directory and OpenShipments XML generation are operational product features.
 
-See the [workflow and operational impact case study](docs/BUSINESS-IMPACT.md) for a representative workflow, process diagrams, limitations and evaluation criteria.
+### Experimental or planned
 
-## Screenshots & Demonstrations
+The following are not presented as production capabilities:
 
-Visual demonstrations and screenshots will be added as the public documentation evolves.
+- Direct UPS APIs, OAuth, rating, tracking or integrated address validation.
+- Advanced return products beyond the documented file-based options.
+- Multiple notification recipients and account-specific option discovery.
+- Dangerous goods, alcohol, biological materials or lithium-battery workflows.
+- Automatic certification against every WorldShip release, country or UPS contract.
+- Shared cloud profiles, multi-user synchronization or centralized audit storage.
 
-## Project Status
+## Limitations
 
-**Functional application with real operational use.**
+- Windows and a separately installed, compatible UPS WorldShip configuration are required.
+- XML acceptance depends on the WorldShip version, import setup, UPS account, destination and enabled services.
+- Validation catches known preparation errors but cannot guarantee carrier acceptance.
+- The current batch model represents one package record per shipment row.
+- State/province is optional in the editor and should be supplied where the destination or business process requires it.
+- Regulated-goods workflows are outside the supported scope.
+- Local operational files remain under the user's control and should be protected according to the organization's data policy.
 
-This repository is a public documentation showcase, not a software distribution. Source code, installers and downloadable builds are not included. Functional status does not imply universal hardware compatibility or independent certification.
+## Publication Scope
 
-## Roadmap
+This repository is documentation-only. It intentionally contains no application source code, executable, installer, signing material, private integration mapping, secret or customer data.
 
-Expand input validation, document supported formats and provide anonymized examples.
+## Availability
 
-## Availability & Licensing
-
-The application source code and binaries are not distributed through this repository. No software license or permission to use the underlying application is granted by this showcase.
+The application is distributed separately from this public showcase. No software license or permission to use unpublished implementation assets is granted by this repository.
 
 ## Author
 
