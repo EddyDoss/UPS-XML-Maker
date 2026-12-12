@@ -14,6 +14,10 @@ UPS XML Maker automates the transformation of tabular shipment data into XML fil
 - Batch processing of shipment records.
 - Output designed for UPS WorldShip integration workflows.
 - Reduction of repetitive manual data entry.
+- Spreadsheet-style editing of shipment records.
+- CSV import and recognition of shipment data.
+- Reusable sender information.
+- Input validation and error identification before export.
 
 ## Use Cases
 
@@ -25,9 +29,24 @@ UPS XML Maker automates the transformation of tabular shipment data into XML fil
 
 The application reads structured input data, transforms shipment records into the required XML structure and exports files for the downstream shipping workflow. Specific customer data and integration mappings are not published.
 
+The workflow separates tabular input, sender configuration, validation and XML generation. No customer data or internal integration mappings are published.
+
+```mermaid
+flowchart LR
+    C[CSV or manual data entry] --> T[Tabular editor]
+    S[Saved sender details] --> T
+    T --> V[Data validation]
+    V --> X[XML generation]
+    X --> W[UPS WorldShip import]
+```
+
 ## Technology Stack
 
 Structured tabular data, XML generation, data transformation and logistics workflow automation.
+
+## Engineering Focus
+
+Desktop application development, data transformation, validation and batch logistics automation. The tool has been used in operational shipment preparation and reduces repetitive manual input. UPS WorldShip is a third-party product; this is an independent utility.
 
 ## Screenshots & Demonstrations
 
@@ -35,7 +54,9 @@ Visual demonstrations and screenshots will be added as the public documentation 
 
 ## Project Status
 
-This repository presents the project for professional portfolio and documentation purposes. It does not contain application source code, installers or downloadable builds. The description reflects the project's intended scope and is not a guarantee of production readiness or compatibility.
+**Functional application with real operational use.**
+
+This repository is a public documentation showcase, not a software distribution. Source code, installers and downloadable builds are not included. Functional status does not imply universal hardware compatibility or independent certification.
 
 ## Roadmap
 
